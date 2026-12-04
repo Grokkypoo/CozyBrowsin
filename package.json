@@ -24,6 +24,7 @@
       "updater.js",
       "tabs.js",
       "search.js",
+      "site-fixes.js",
       "adblock.js",
       "adblock-preload.js",
       "strip/**",

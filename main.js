@@ -6,6 +6,7 @@ const { setUpAdblock } = require('./adblock');
 const tabs = require('./tabs');
 const path = require('node:path');
 const { createSearch } = require('./search');
+const { setUpSiteFixes } = require('./site-fixes');
 
 const search = createSearch(path.join(app.getPath('userData'), 'search-engine.json'));
 const ASK = new Set(['media', 'geolocation', 'notifications', 'display-capture', 'clipboard-read']);
@@ -13,6 +14,8 @@ const GO = 'https://cozybrowsin.invalid/go?u=';
 
 // Applies to every page, including popups. Pages see a normal Chrome UA.
 app.userAgentFallback = app.userAgentFallback.replace(/ (Electron|cozybrowsin)\/\S+/gi, '');
+
+setUpSiteFixes(app);
 
 const urlFromArgs = argv => argv.slice(1).find(a => /^https?:\/\//i.test(a));
 

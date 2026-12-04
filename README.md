@@ -74,6 +74,7 @@ Builds are unsigned. Windows SmartScreen will warn on install. Updates are prote
 - It has no password manager or Safe Browsing.
 - It only gets browser security fixes when a new release is published, so publish regularly.
 - Searches typed after Ctrl+L, and new tabs, use DuckDuckGo. To switch, press Alt and pick **Browse > Search Engine**: DuckDuckGo, Brave Search, Google, Bing, Startpage, Ecosia, Mojeek, or **Custom…** for any search URL with `%s` where the words go. The choice is saved per profile in `search-engine.json` in the profile folder, as `{"id": "brave"}` or `{"id": "custom", "url": "https://…?q=%s"}`.
+- DuckDuckGo's home page always shows a "Switch to DuckDuckGo" block with Set As Default Search and Add Extension buttons, and it has no close button. `site-fixes.js` hides it.
 
 ## Third-party filters
 
