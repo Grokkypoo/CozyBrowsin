@@ -23,6 +23,7 @@
       "main.js",
       "updater.js",
       "tabs.js",
+      "search.js",
       "adblock.js",
       "adblock-preload.js",
       "strip/**",

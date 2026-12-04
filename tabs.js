@@ -132,7 +132,7 @@ function openWindow(url, home) {
     for (const t of state.tabs.splice(0)) if (!t.view.webContents.isDestroyed()) t.view.webContents.close();
     if (!strip.webContents.isDestroyed()) strip.webContents.close();
   });
-  addTab(state, { url: url ?? home });
+  addTab(state, { url: url ?? home() });
   win.show();
   return state;
 }
@@ -146,7 +146,7 @@ function setUpStripMessages() {
   on('strip:ready', pushState);
   on('strip:activate', (state, id) => { const tab = find(state, id); if (tab) activate(state, tab); });
   on('strip:close', (state, id) => { const tab = find(state, id); if (tab) closeTab(state, tab); });
-  on('strip:new', state => addTab(state, { url: state.home }));
+  on('strip:new', state => addTab(state, { url: state.home() }));
   on('strip:shield', state => {
     const wc = activeTab(state)?.view.webContents;
     if (!wc || !isWeb(wc.getURL())) return;
@@ -174,7 +174,7 @@ const pageOf = win => {
 const ownerWindow = wc => byPage.get(wc)?.state.win ?? BrowserWindow.fromWebContents(wc);
 
 const onState = fn => win => { const state = stateOf(win); if (state) fn(state); };
-const newTab = onState(state => addTab(state, { url: state.home }));
+const newTab = onState(state => addTab(state, { url: state.home() }));
 const closeActive = win => {
   const state = stateOf(win);
   if (!state) return win.close();
@@ -199,7 +199,7 @@ const pickTab = n => onState(state => {
 const openInLastWindow = (url, home) => {
   const state = lastFocused;
   if (!state) return openWindow(url, home);
-  addTab(state, { url: url ?? home });
+  addTab(state, { url: url ?? home() });
   state.win.show();
   state.win.focus();
 };

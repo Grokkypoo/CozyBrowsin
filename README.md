@@ -73,7 +73,7 @@ Builds are unsigned. Windows SmartScreen will warn on install. Updates are prote
 - It doesn't have Brave's other protections, such as fingerprint randomizing, or uBlock's procedural (`:has-text`-style) element hiding.
 - It has no password manager or Safe Browsing.
 - It only gets browser security fixes when a new release is published, so publish regularly.
-- To change the home page or search engine, edit `HOME` in `main.js`.
+- Searches typed after Ctrl+L, and new tabs, use DuckDuckGo. To switch, press Alt and pick **Browse > Search Engine**: DuckDuckGo, Brave Search, Google, Bing, Startpage, Ecosia, Mojeek, or **Custom…** for any search URL with `%s` where the words go. The choice is saved per profile in `search-engine.json` in the profile folder, as `{"id": "brave"}` or `{"id": "custom", "url": "https://…?q=%s"}`.
 
 ## Third-party filters
 
